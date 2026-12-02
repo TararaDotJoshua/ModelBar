@@ -1,0 +1,4 @@
+# Python runtime for ModelBar (installed into ~/Library/Application Support/ModelBar/venv)
+mlx-lm>=0.32,<0.33
+huggingface_hub>=2.5,<3
+hf-xet>=1.8

@@ -1,0 +1,18 @@
+name: build
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check shell scripts parse
+        run: for f in *.sh; do zsh -n "$f"; done
+      - name: Build ModelBar.app
+        run: ./build.sh --build-only
+      - name: Verify bundle
+        run: |
+          codesign --verify --verbose build/ModelBar.app
+          file build/ModelBar.app/Contents/MacOS/ModelBar
